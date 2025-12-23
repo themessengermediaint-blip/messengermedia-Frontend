@@ -1,0 +1,293 @@
+/* AdminDashboard.css - FULLY MOBILE RESPONSIVE! */
+.admin-dashboard {
+  padding: 15px;
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+.admin-container {
+  display: flex;
+  gap: 15px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.admin-panel {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  flex: 1;
+}
+
+.categories-panel {
+  flex: 1;
+  min-width: 300px;
+}
+
+.articles-panel {
+  flex: 2;
+}
+
+h2 {
+  margin: 0 0 20px 0;
+  color: #800000;
+  font-size: 1.5em;
+}
+
+.form-group, .article-form {
+  margin-bottom: 20px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+button {
+  background: #800000;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  margin: 2px;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #600000;
+}
+
+.btn-danger {
+  background: #ff4444 !important;
+}
+
+.btn-danger:hover {
+  background: #cc0000 !important;
+}
+
+.btn-warning {
+  background: #ffa500 !important;
+}
+
+.btn-warning:hover {
+  background: #cc8400 !important;
+}
+
+.btn-featured {
+  background: #007bff !important;
+}
+
+.btn-featured.active {
+  background: #28a745 !important;
+}
+
+.btn-featured.active:hover {
+  background: #1e7e34 !important;
+}
+
+.category-list, .articles-list {
+  list-style: none;
+  padding: 0;
+}
+
+.category-item, .article-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  margin: 5px 0;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  background: #fafafa;
+}
+
+.article-info {
+  flex: 1;
+}
+
+.article-info h4 {
+  margin: 0 0 5px 0;
+  font-size: 16px;
+}
+
+.article-info p {
+  margin: 0;
+  font-size: 12px;
+  color: #666;
+}
+
+.article-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.article-actions button {
+  padding: 5px 10px;
+  font-size: 12px;
+  min-width: 60px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .admin-container {
+    flex-direction: column !important;
+    gap: 10px;
+  }
+  
+  .admin-panel {
+    padding: 15px !important;
+    min-width: auto !important;
+  }
+  
+  h2 {
+    font-size: 1.2em !important;
+  }
+  
+  input, select, textarea {
+    padding: 8px !important;
+    font-size: 16px !important; /* Prevents zoom */
+  }
+  
+  button {
+    padding: 8px 12px !important;
+    font-size: 14px !important;
+  }
+  
+  .article-actions {
+    flex-direction: column !important;
+    gap: 3px !important;
+  }
+  
+  .article-actions button {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  
+  .category-item, .article-item {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 10px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-dashboard {
+    padding: 10px !important;
+  }
+  
+  .admin-panel {
+    padding: 12px !important;
+  }
+}
+
+/* Updates to AdminDashboard.css for the new pages panel */
+/* Add these styles to your existing AdminDashboard.css */
+
+.pages-panel {
+  /* Similar styling to articles-panel or categories-panel */
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.page-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.page-form input,
+.page-form textarea {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.page-form button {
+  padding: 10px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pages-list {
+  margin-top: 20px;
+}
+
+.page-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.page-info h4 {
+  margin: 0;
+}
+
+.page-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Adjust the admin-container for three panels if needed */
+.admin-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.admin-panel {
+  flex: 1;
+  min-width: 300px;
+}
+
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #ddd;
+  margin-bottom: 20px;
+}
+
+.admin-title {
+  margin: 0;
+  font-size: 28px;
+  color: #333;
+}
+
+.logout-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.logout-btn:hover {
+  background-color: #c82333;
+}

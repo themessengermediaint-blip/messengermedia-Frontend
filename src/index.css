@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Franklin+Gothic+Demi&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Times+New+Roman&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Times New Roman', serif;
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+.container {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  padding-top: 80px;
+}
+
+.main-content {
+  flex: 1;
+  padding-left: 20px;
+  transition: padding-left 0.3s;
+}
+
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.article-card {
+  background: #FFFFFF;
+  border: 1px solid #8000001c;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: row-reverse; /* Image on the right */
+  height: 150px; /* Fixed height to match image */
+  width: 350px; /* Fixed width to match image */
+}
+
+.article-card:hover {
+  transform: scale(1.05);
+}
+
+.article-image {
+  width: 110px; /* Half the card width for image */
+  height: 100%; /* Full card height */
+  object-fit: cover;
+  border-left: 1px solid #8000001c; /* Separator between text and image */
+}
+
+.article-content {
+  flex: 1;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.article-title {
+  font-family: 'Franklin Gothic Demi', sans-serif;
+  font-size: 1em; /* Adjusted for smaller card */
+  margin: 0;
+  line-height: 1.2;
+  color: #000000;
+}
+
+.article-summary {
+  font-family: 'Times New Roman', serif;
+  font-size: 0.8em; /* Adjusted for smaller card */
+  margin: 5px 0 0;
+  color: #333333; /* Slightly darker for contrast */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Limit to 2 lines */
+  -webkit-box-orient: vertical;
+}
+
+.article-detail {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #FFFFFF;
+  border: 1px solid #8000001e;
+  border-radius: 8px;
+}
+
+.article-detail h1 {
+  font-family: 'Franklin Gothic Demi', sans-serif;
+}
+
+.article-detail p {
+  font-family: 'Times New Roman', serif;
+}
+
+.download-btn {
+  background: #800000;
+  color: #FFFFFF;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.download-btn:hover {
+  background: #600000;
+}
+
+
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+  .main-content {
+    padding-left: 0;
+    padding-top: 20px;
+  }
+  .article-grid {
+    grid-template-columns: 1fr; /* Stack cards vertically on mobile */
+  }
+  .article-card {
+    width: 100%; /* Full width on mobile */
+    height: 100px; /* Adjust height dynamically */
+    flex-direction: row-reverse; /* Keep image on the right */
+    max-width: 500px; /* Limit max width for better fit */
+    margin: 0 auto; /* Center the card */
+  }
+  .article-image {
+    width: 10%; /* Adjusted to a percentage for mobile */
+    height: 100%; /* Full card height */
+    object-fit: cover;
+    border-left: 1px solid #8000001c;
+  }
+  .article-content {
+    flex: 60%; /* Adjusted to balance with image */
+    padding: 10px;
+  }
+  .article-title {
+    font-size: 0.9em; /* Slightly smaller for mobile */
+  }
+  .article-summary {
+    font-size: 0.7em; /* Slightly smaller for mobile */
+  }
+  .sidebar {
+    width: 200px;
+  }
+  .sidebar.closed {
+    transform: translateX(-200px);
+  }
+}
+
+

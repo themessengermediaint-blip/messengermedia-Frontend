@@ -1,0 +1,193 @@
+.sidebar {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  height: 100%;
+  width: 250px;
+  background: #f8f8f8;
+  z-index: 1100; /* Ensure it stays above main content */
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  padding: 20px;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+.sidebar.closed {
+  transform: translateX(-100%);
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.sidebar-title {
+  color: #972222;
+  font-family: "Franklin Gothic Demi", sans-serif;
+  font-size: 18px;
+  margin: 0;
+}
+
+.close-btn {
+  background: #800000;
+  color: white;
+  border: none;
+  padding: 5px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+}
+
+.close-btn:hover {
+  background: #a00000;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.menu-item {
+  display: block;
+  color: #000000;
+  text-decoration: none;
+  font-family: "Franklin Gothic Demi", sans-serif;
+  cursor: pointer;
+  padding: 10px 15px;
+  font-size: 16px;
+  transition: background 0.3s ease;
+}
+
+.menu-item:hover {
+  background: #e0e0e0;
+}
+
+/* Desktop Adjustments */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 200px;
+    padding: 15px;
+  }
+
+  .sidebar-title {
+    font-size: 16px;
+  }
+
+  .close-btn {
+    padding: 4px;
+    font-size: 14px;
+    width: 25px;
+    height: 25px;
+  }
+
+  .menu-item {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    width: 180px;
+    padding: 10px;
+    top: 70px;
+  }
+
+  .sidebar-title {
+    font-size: 14px;
+  }
+
+  .close-btn {
+    padding: 3px;
+    font-size: 12px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .menu-item {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
+
+.toggle-btn {
+  position: fixed;
+  top: 80px;
+  left: 20px;
+  z-index: 1200;
+  background: #800000;
+  color: white;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+
+.toggle-btn:hover {
+  background: #a00000;
+}
+
+@media (max-width: 768px) {
+  .toggle-btn {
+    top: 45px;
+    left: 10px;
+    padding: 6px;
+    width: 35px;
+    height: 35px;
+  }
+}
+
+@media (max-width: 480px) {
+  .toggle-btn {
+    top: 80px;
+    left: 5px;
+    padding: 5px;
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* New: Overlay style to prevent content shrinkage */
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+}
+
+.main-content {
+  position: relative;
+  z-index: 900; /* Below sidebar but above background */
+  transition: margin-left 0.3s ease; /* Smooth transition for layout adjustment */
+  margin-left: 0; /* No padding left by default */
+}
+
+/* Optional: Add a slight overlay effect if desired */
+.sidebar.open ~ .main-content {
+  /* Uncomment and adjust if you want a dimmed effect on the main content */
+  /* background: rgba(0, 0, 0, 0.1); */
+}
